@@ -3,11 +3,13 @@ package com.example.inputpengguna.ui.theme
 import androidx.benchmark.traceprocessor.Row
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -43,7 +45,43 @@ fun FormDataDiri(modifier: Modifier
             singleLine = true,
             shape = MaterialTheme.shapes.large,
             modifier = Modifier.width(width = 250.dp),
-            label = { Text("Nama Lengkap") } // Anda mungkin ingin menambahkan ini
+            label = { Text("Nama Lengkap") }
         )
 
+    }
+
+    // (Asumsi ini ada di dalam 'Column' utama Anda)
+
+    // Row luar ini menampung "Laki-Laki" dan "Perempuan" secara horizontal
+    Row(
+        // Anda mungkin ingin mengatur lebar atau padding di sini
+        // modifier = Modifier.width(250.dp),
+        horizontalArrangement = Arrangement.SpaceAround,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+
+        // 'forEach' dieksekusi DI DALAM blok konten Row
+        gender.forEach { item ->
+
+            // Row dalam ini mengelompokkan (Tombol Radio + Teks Label)
+            Row(
+                modifier = Modifier
+                    .selectable(
+                        selected = (textJk == item), // Konsisten pakai 'textJk'
+                        onClick = { textJk = item }
+                    ),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                RadioButton(
+                    selected = (textJk == item), // Konsisten pakai 'textJk'
+                    onClick = { textJk = item }
+                )
+
+                // Tambahkan Text agar ada labelnya
+                Text(
+                    text = item,
+                    modifier = Modifier.padding(start = 4.dp)
+                )
+            }
+        }
     }
