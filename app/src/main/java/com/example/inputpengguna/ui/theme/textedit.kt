@@ -4,6 +4,7 @@ import androidx.benchmark.traceprocessor.Row
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.HorizontalDivider
@@ -77,11 +78,25 @@ fun FormDataDiri(modifier: Modifier
                     onClick = { textJk = item }
                 )
 
-                // Tambahkan Text agar ada labelnya
+
                 Text(
                     text = item,
                     modifier = Modifier.padding(start = 4.dp)
                 )
+            }
+        }
+    }
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceAround
+    ) {
+        gender.forEach { item ->
+            Row(
+                modifier = Modifier.selectable(...),
+            verticalAlignment = Alignment.CenterVertically
+            ) {
+
             }
         }
     }
