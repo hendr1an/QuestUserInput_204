@@ -1,5 +1,6 @@
 package com.example.inputpengguna.ui.theme
 
+import android.widget.Button
 import androidx.benchmark.traceprocessor.Row
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -130,6 +131,18 @@ fun FormDataDiri(modifier: Modifier
         color = Color.DarkGray
     )
 
+    Button(
+        modifier = Modifier.fillMaxWidth(1f),
+        // the button is enabled when the user makes a selection
+        enabled = textAlamat.isNotEmpty(),
+        onClick = {
+            nama = textNama
+            jenis = textJK
+            alamat = textAlamat
+        }
+    ) {
+        Text(stringResource(R.string.submit))
+    }
 
-}
-}
+
+
