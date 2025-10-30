@@ -120,3 +120,6 @@ fun FormDataDiri(modifier: Modifier
         label = { Text(text = "Alamat Lengkap") },
         onValueChange = { textAlamat = it }
     )
+
+    fun FormDataDiri(modifier: Modifier
+                     horizontalAlignment = Alignment.CenterHorizontally)
