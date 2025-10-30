@@ -33,4 +33,17 @@ fun FormDataDiri(modifier: Modifier
 
     val gender:List<String> = listOf("Laki-Laki", "Perempuan")
 
+    // 'Column' dimulai setelah semua variabel didefinisikan
+    Column(modifier = Modifier.padding(top = 50.dp),
+        verticalArrangement = Arrangement.Top,
+        horizontalAlignment = Alignment.CenterHorizontally) {
 
+        OutlinedTextField(
+            value = textNama,
+            singleLine = true,
+            shape = MaterialTheme.shapes.large,
+            modifier = Modifier.width(width = 250.dp),
+            label = { Text("Nama Lengkap") } // Anda mungkin ingin menambahkan ini
+        )
+
+    }
