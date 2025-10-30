@@ -93,15 +93,21 @@ fun FormDataDiri(modifier: Modifier
     ) {
         gender.forEach { item ->
             Row(
-                modifier = Modifier.selectable(...),
-            verticalAlignment = Alignment.CenterVertically
-            )
-            verticalAlignment = Alignment.CenterVertically){
-            RadioButton(
-                selected = textJk == item,
-                onClick = { textJk = item }
-            )
-            Text(text = item)
+                modifier = Modifier.selectable(
 
+                    selected = (textJk == item),
+                    onClick = { textJk = item }
+                ),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+
+
+                RadioButton(
+                    selected = textJk == item,
+                    onClick = { textJk = item }
+                )
+                Text(text = item)
+
+            }
         }
     }
